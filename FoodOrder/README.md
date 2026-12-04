@@ -74,6 +74,7 @@ FoodOrder số hóa toàn bộ quy trình phục vụ tại nhà hàng:
 ### 5.4. Phục vụ (Waiter)
 
 - Sơ đồ bàn: trạng thái bàn, số đơn đang mở, số tiền chưa thu, số món đã xong.
+- **Gọi món hộ bàn** khi bàn không có mã QR hoặc khách không quét được: bấm **Gọi món** tại thẻ bàn, chọn món và gửi đơn như khách (thanh toán tiền mặt tại quầy).
 - Đánh dấu món đã phục vụ (`Đã xong → Đã phục vụ`).
 - Đóng bàn: chỉ thành công khi bàn không còn đơn chưa hoàn tất/chưa thanh toán; đóng toàn bộ phiên bàn đang mở.
 
@@ -241,8 +242,9 @@ Khi chạy ở môi trường Development, lỗi chi tiết được hiển th�
 ### 11.4. Phục vụ
 
 1. Đăng nhập → `/Waiter`.
-2. Theo dõi món đã xong và bấm **Phục vụ** khi mang món tới bàn.
-3. Khi khách dùng xong và đã thanh toán, bấm **Đóng bàn**.
+2. Bàn không có QR/khách không quét được: bấm **Gọi món** tại thẻ bàn, chọn món như khách rồi **Gửi đơn** (thanh toán tiền mặt tại quầy).
+3. Theo dõi món đã xong và bấm **Phục vụ** khi mang món tới bàn.
+4. Khi khách dùng xong và đã thanh toán, bấm **Đóng bàn**.
 
 ### 11.5. Thu ngân
 

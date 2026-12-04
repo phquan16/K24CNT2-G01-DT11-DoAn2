@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S&#x1A1; &#x111;&#x1ED3; b&#xE0;n - FoodOrder</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css?v=pAGv4ietcJNk_EwsQZ5BN9-K4MuNYS2a9wl4Jw-q9D0" />
+</head>
+<body>
+    <header b-ub354rv2gh>
+        <nav b-ub354rv2gh class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
+            <div b-ub354rv2gh class="container-fluid">
+                <a class="navbar-brand fw-bold" href="/">FoodOrder</a>
+                <button b-ub354rv2gh class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Mở menu">
+                    <span b-ub354rv2gh class="navbar-toggler-icon"></span>
+                </button>
+                <div b-ub354rv2gh id="navbarSupportedContent" class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul b-ub354rv2gh class="navbar-nav flex-grow-1">
+                            <li b-ub354rv2gh class="nav-item">
+                                <a class="nav-link text-dark" href="/Waiter">Sơ đồ bàn</a>
+                            </li>
+                    </ul>
+                    
+    <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item">
+            <span class="nav-link text-dark">Nh&#xE2;n vi&#xEA;n Ph&#x1EE5;c v&#x1EE5;</span>
+        </li>
+        <li class="nav-item">
+            <span class="badge bg-secondary">Waiter</span>
+        </li>
+        <li class="nav-item">
+            <form method="post" class="d-inline" action="/Account/Logout">
+                <button type="submit" class="btn btn-link nav-link text-dark">Đăng xuất</button>
+            <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+        </li>
+    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div b-ub354rv2gh class="container-fluid px-3 px-lg-4">
+        <main b-ub354rv2gh role="main" class="pb-3">
+            
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Sơ đồ bàn</h4>
+    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="location.reload()">Làm mới</button>
+</div>
+<div class="small text-muted mb-3">Bàn không có mã QR hoặc khách không quét được: bấm <strong>Gọi món</strong> tại thẻ bàn để đặt hộ.</div>
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">T21</div>
+                        <div class="small text-muted">Mã T21 &#xB7; S&#xE2;n Th&#x1B0;&#x1EE3;ng</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T21">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T21? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="21" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 15</div>
+                        <div class="small text-muted">Mã T15 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T15">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T15? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="15" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 16</div>
+                        <div class="small text-muted">Mã T16 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T16">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T16? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="16" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 17</div>
+                        <div class="small text-muted">Mã T17 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T17">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T17? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="17" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 18</div>
+                        <div class="small text-muted">Mã T18 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T18">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T18? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="18" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 19</div>
+                        <div class="small text-muted">Mã T19 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T19">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T19? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="19" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 20</div>
+                        <div class="small text-muted">Mã T20 &#xB7; S&#xE2;n v&#x1B0;&#x1EDD;n</div>
+                    </div>
+                    <span class="badge bg-secondary">T&#x1EA1;m ng&#x1B0;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                <form method="post" onsubmit="return confirm('Đóng bàn T20? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="20" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 01</div>
+                        <div class="small text-muted">Mã T01 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-primary">&#x110;ang ph&#x1EE5;c v&#x1EE5;</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>1</strong></div>
+                    <div>Chưa thu: <strong>142.000 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T01">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T01? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="1" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 02</div>
+                        <div class="small text-muted">Mã T02 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-primary">&#x110;ang ph&#x1EE5;c v&#x1EE5;</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>1</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T02">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T02? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="2" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 03</div>
+                        <div class="small text-muted">Mã T03 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-primary">&#x110;ang ph&#x1EE5;c v&#x1EE5;</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T03">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T03? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="3" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 04</div>
+                        <div class="small text-muted">Mã T04 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-primary">&#x110;ang ph&#x1EE5;c v&#x1EE5;</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T04">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T04? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="4" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 05</div>
+                        <div class="small text-muted">Mã T05 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T05">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T05? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="5" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 06</div>
+                        <div class="small text-muted">Mã T06 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T06">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T06? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="6" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 07</div>
+                        <div class="small text-muted">Mã T07 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T07">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T07? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="7" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 08</div>
+                        <div class="small text-muted">Mã T08 &#xB7; T&#x1EA7;ng 1</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T08">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T08? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="8" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 09</div>
+                        <div class="small text-muted">Mã T09 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T09">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T09? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="9" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 10</div>
+                        <div class="small text-muted">Mã T10 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T10">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T10? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="10" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 11</div>
+                        <div class="small text-muted">Mã T11 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T11">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T11? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="11" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 12</div>
+                        <div class="small text-muted">Mã T12 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T12">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T12? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="12" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 13</div>
+                        <div class="small text-muted">Mã T13 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T13">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T13? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="13" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 shadow-sm ">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-bold">B&#xE0;n 14</div>
+                        <div class="small text-muted">Mã T14 &#xB7; T&#x1EA7;ng 2</div>
+                    </div>
+                    <span class="badge bg-light text-dark border">Tr&#x1ED1;ng</span>
+                </div>
+                <div class="small mt-2">
+                    <div>Đơn đang mở: <strong>0</strong></div>
+                    <div>Chưa thu: <strong>0 &#x111;</strong></div>
+                </div>
+            </div>
+            <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-primary w-100 mb-2" href="/Menu?table=T14">Gọi món</a>
+                <form method="post" onsubmit="return confirm('Đóng bàn T14? Chỉ đóng được khi không còn đơn chưa hoàn tất.');" action="/Waiter/Home/CloseTable">
+                    <input type="hidden" name="id" value="14" />
+                    <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8NXyFv5cNxZFjfIBzrUdt8Ojs1S0MHr_Y0QJM908OU63uxnIG4G94jnhKq1sg43sFFjcpHoQL9aZkNNNZT95wn7Q5d4p29S1pgaYjxYWtNXtj4FzR0G2O7b4keQBjXo8GHyeAXpOXDb5VhK0Tkni9OZbtYvx9gIRoEhwhRbd1IOpeyY5Lsd-1E4F1_ivDu1W_w" /></form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm" id="ready">
+    <div class="card-header bg-white fw-semibold">Món đã xong, chờ mang ra (0)</div>
+    <div class="card-body p-0">
+            <div class="p-3 text-muted">Không có món nào đang chờ phục vụ.</div>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <footer b-ub354rv2gh class="border-top footer text-muted mt-3">
+        <div b-ub354rv2gh class="container py-2">
+            &copy; 2026 - FoodOrder - <a href="/Home/Privacy">Giới thiệu</a>
+        </div>
+    </footer>
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/site.js?v=hRQyftXiu1lLX2P9Ly9xa4gHJgLeR1uGN5qegUobtGo"></script>
+    
+</body>
+</html>

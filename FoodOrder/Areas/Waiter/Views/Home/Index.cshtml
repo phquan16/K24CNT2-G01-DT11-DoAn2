@@ -7,6 +7,7 @@
     <h4 class="mb-0">Sơ đồ bàn</h4>
     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="location.reload()">Làm mới</button>
 </div>
+<div class="small text-muted mb-3">Bàn không có mã QR hoặc khách không quét được: bấm <strong>Gọi món</strong> tại thẻ bàn để đặt hộ.</div>
 
 <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
 @foreach (var t in Model.Tables)
@@ -31,6 +32,10 @@
                 </div>
             </div>
             <div class="card-footer bg-white">
+                @if (t.IsActive && t.Status != "Tạm ngưng")
+                {
+                    <a class="btn btn-sm btn-primary w-100 mb-2" asp-area="" asp-controller="Menu" asp-action="Index" asp-route-table="@t.TableCode">Gọi món</a>
+                }
                 <form asp-action="CloseTable" method="post" onsubmit="return confirm('Đóng bàn @t.TableCode? Chỉ đóng được khi không còn đơn chưa hoàn tất.');">
                     <input type="hidden" name="id" value="@t.TableId" />
                     <button type="submit" class="btn btn-sm btn-outline-secondary w-100">Đóng bàn</button>

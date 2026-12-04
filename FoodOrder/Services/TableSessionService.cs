@@ -7,6 +7,7 @@ namespace FoodOrder.Services;
 public interface ITableSessionService
 {
     Task<TableSession?> GetValidAsync(Guid token, int tableId);
+    Task<TableSession?> GetOpenAsync(int tableId);
     Task<TableSession> StartAsync(int tableId);
 }
 
@@ -20,6 +21,14 @@ public class TableSessionService : ITableSessionService
         await _db.TableSessions.FirstOrDefaultAsync(s =>
             s.SessionToken == token && s.TableId == tableId &&
             !s.IsClosed && s.ExpiredAt > DateTime.Now);
+
+    // Phiên đang mở gần nhất của bàn: dùng lại khi khách chưa có cookie
+    // (ví dụ phục vụ đặt món hộ trước khi khách quét QR).
+    public Task<TableSession?> GetOpenAsync(int tableId) =>
+        _db.TableSessions
+            .Where(s => s.TableId == tableId && !s.IsClosed && s.ExpiredAt > DateTime.Now)
+            .OrderByDescending(s => s.StartedAt)
+            .FirstOrDefaultAsync();
 
     public async Task<TableSession> StartAsync(int tableId)
     {

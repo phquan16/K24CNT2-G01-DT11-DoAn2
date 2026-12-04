@@ -45,15 +45,17 @@ public abstract class TableContextController : Controller
             if (existing != null) return existing;
         }
 
-        var created = await _sessions.StartAsync(tableId);
-        Response.Cookies.Append(SessionCookie, created.SessionToken.ToString(), new CookieOptions
+        // Chưa có cookie hợp lệ: dùng lại phiên đang mở của bàn (nếu có)
+        // để đơn do phục vụ đặt hộ và đơn khách quét QR sau đó cùng một phiên.
+        var session = await _sessions.GetOpenAsync(tableId) ?? await _sessions.StartAsync(tableId);
+        Response.Cookies.Append(SessionCookie, session.SessionToken.ToString(), new CookieOptions
         {
             HttpOnly = true,
             SameSite = SameSiteMode.Lax,
             Secure = Request.IsHttps,
-            Expires = created.ExpiredAt
+            Expires = session.ExpiredAt
         });
 
-        return created;
+        return session;
     }
 }
