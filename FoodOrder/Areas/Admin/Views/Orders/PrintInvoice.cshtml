@@ -1,0 +1,90 @@
+@model FoodOrder.ViewModels.AdminOrderDetailViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Hóa đơn tạm - @Model.OrderCode</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 148mm; margin: 12px auto; color: #111; }
+        h1 { font-size: 20px; text-align: center; margin: 0 0 2px; }
+        .sub { text-align: center; font-size: 12px; color: #555; margin-bottom: 10px; }
+        .info { font-size: 12px; margin-bottom: 8px; }
+        .info div { display: flex; justify-content: space-between; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #bbb; padding: 4px 6px; }
+        th { background: #f2f2f2; }
+        td.num, th.num { text-align: right; }
+        td.center, th.center { text-align: center; }
+        .total { font-size: 15px; font-weight: bold; }
+        .note { font-size: 11px; color: #555; margin-top: 8px; text-align: center; }
+        .no-print { text-align: center; margin-bottom: 10px; }
+        .no-print button { padding: 6px 16px; }
+        @@media print { .no-print { display: none; } body { margin: 0; } }
+    </style>
+</head>
+<body>
+    <div class="no-print"><button onclick="window.print()">In hóa đơn</button></div>
+    <h1>HÓA ĐƠN TẠM</h1>
+    <div class="sub">Chưa phải hóa đơn giá trị gia tăng</div>
+
+    <div class="info">
+        <div><span>Mã đơn:</span><strong>@Model.OrderCode</strong></div>
+        <div><span>Bàn:</span><span>@Model.TableName @(string.IsNullOrWhiteSpace(Model.Area) ? "" : $"({Model.Area})")</span></div>
+        <div><span>Thời gian:</span><span>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span></div>
+        <div><span>Thanh toán:</span><span>@Model.PaymentMethod · @Model.PaymentStatus</span></div>
+        @if (!string.IsNullOrWhiteSpace(Model.CustomerEmail))
+        {
+            <div><span>Email:</span><span>@Model.CustomerEmail</span></div>
+        }
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="center">STT</th>
+                <th>Món</th>
+                <th class="center">SL</th>
+                <th class="num">Đơn giá</th>
+                <th class="num">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+        @{
+            var index = 0;
+        }
+        @foreach (var item in Model.Items.Where(i => i.ItemStatus != "Hủy"))
+        {
+            index++;
+            <tr>
+                <td class="center">@index</td>
+                <td>
+                    @item.ProductName
+                    @if (!string.IsNullOrWhiteSpace(item.SelectedOptions))
+                    {
+                        <div style="font-size:11px;color:#555">@item.SelectedOptions</div>
+                    }
+                </td>
+                <td class="center">@item.Quantity</td>
+                <td class="num">@item.UnitPrice.ToVnd()</td>
+                <td class="num">@item.LineTotal.ToVnd()</td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="num total">Tổng cộng</td>
+                <td class="num total">@Model.TotalAmount.ToVnd()</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    @if (!string.IsNullOrWhiteSpace(Model.InternalNote))
+    {
+        <div class="note">Ghi chú: @Model.InternalNote</div>
+    }
+    <div class="note">Cảm ơn quý khách! In lúc @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+</body>
+</html>

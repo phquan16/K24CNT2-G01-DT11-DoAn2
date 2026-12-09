@@ -1,4 +1,5 @@
 using FoodOrder.Data;
+using FoodOrder.Hubs;
 using FoodOrder.Models;
 using FoodOrder.Services;
 using Microsoft.AspNetCore.Authentication;
@@ -30,6 +31,28 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
     options.SlidingExpiration = true;
+
+    // API trả mã lỗi thay vì chuyển hướng trang đăng nhập (SPA đọc JSON).
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        }
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
 
     // Kiểm tra SecurityStamp mặc định + chặn tài khoản vừa bị khóa (IsActive = false).
     options.Events.OnValidatePrincipal = async context =>
@@ -75,6 +98,19 @@ builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IWaiterService, WaiterService>();
 builder.Services.AddScoped<IOrderAdminService, OrderAdminService>();
 builder.Services.AddScoped<IReportService, ReportService>();
+builder.Services.AddScoped<IRealtimeNotifier, RealtimeNotifier>();
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<IExcelExportService, ExcelExportService>();
+
+// Realtime SignalR cho KDS/Dashboard
+builder.Services.AddSignalR();
+
+// SPA gửi token CSRF qua header
+builder.Services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
+
+// Swagger cho Web API
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // 5. Hủy đơn VNPay quá hạn mỗi phút (BR-07)
 builder.Services.AddHostedService<ExpireOrdersWorker>();
@@ -90,6 +126,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
 app.UseStaticFiles();
 app.UseRouting();
 
@@ -97,6 +134,12 @@ app.UseSession();
 
 app.UseAuthentication(); // BẮT BUỘC đứng TRƯỚC UseAuthorization
 app.UseAuthorization();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 // Route khu vực (Admin / Kitchen / Waiter / Cashier) phải đứng trước route mặc định
 app.MapControllerRoute(
@@ -106,5 +149,7 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapHub<OrderHub>("/hubs/orders");
 
 app.Run();

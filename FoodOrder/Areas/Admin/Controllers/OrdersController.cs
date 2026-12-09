@@ -13,11 +13,13 @@ public class OrdersController : Controller
 {
     private readonly IOrderAdminService _orders;
     private readonly IOrderService _orderActions;
+    private readonly IExcelExportService _excel;
 
-    public OrdersController(IOrderAdminService orders, IOrderService orderActions)
+    public OrdersController(IOrderAdminService orders, IOrderService orderActions, IExcelExportService excel)
     {
         _orders = orders;
         _orderActions = orderActions;
+        _excel = excel;
     }
 
     public async Task<IActionResult> Index(string? status, string? keyword, int page = 1)
@@ -35,6 +37,39 @@ public class OrdersController : Controller
         var vm = await _orders.GetDetailAsync(id);
         if (vm == null) return NotFound();
         return View(vm);
+    }
+
+    public async Task<IActionResult> PrintTicket(long id)
+    {
+        var vm = await _orders.GetDetailAsync(id);
+        if (vm == null) return NotFound();
+        return View(vm);
+    }
+
+    public async Task<IActionResult> PrintInvoice(long id)
+    {
+        var vm = await _orders.GetDetailAsync(id);
+        if (vm == null) return NotFound();
+        return View(vm);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateNote(long id, string? note)
+    {
+        var (ok, error) = await _orderActions.UpdateInternalNoteAsync(id, note);
+        if (ok) TempData["Success"] = "Đã lưu ghi chú nội bộ.";
+        else TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Detail), new { id });
+    }
+
+    public async Task<IActionResult> ExportExcel(string? status, string? keyword)
+    {
+        var rows = await _orders.GetForExportAsync(status, keyword);
+        var bytes = _excel.BuildOrdersWorkbook(rows);
+        return File(bytes,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            $"don-hang-{DateTime.Now:yyyyMMdd-HHmm}.xlsx");
     }
 
     [HttpPost, ValidateAntiForgeryToken]

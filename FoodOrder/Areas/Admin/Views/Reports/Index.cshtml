@@ -16,6 +16,9 @@
     </div>
     <div class="col-auto">
         <button type="submit" class="btn btn-primary">Xem báo cáo</button>
+        <a class="btn btn-outline-success" asp-action="ExportExcel"
+           asp-route-from="@Model.From.ToString("yyyy-MM-dd")"
+           asp-route-to="@Model.To.ToString("yyyy-MM-dd")">Xuất Excel</a>
     </div>
     <div class="col-auto">
         <span class="text-muted small">Tối đa 366 ngày mỗi lần xem.</span>

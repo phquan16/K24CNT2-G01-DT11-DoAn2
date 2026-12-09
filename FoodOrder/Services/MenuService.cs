@@ -1,4 +1,5 @@
 ﻿using FoodOrder.Data;
+using FoodOrder.Models;
 using FoodOrder.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,8 +7,10 @@ namespace FoodOrder.Services;
 
 public interface IMenuService
 {
-    Task<MenuPageViewModel> GetMenuAsync(int? categoryId, string? keyword, int page, int pageSize);
+    Task<MenuPageViewModel> GetMenuAsync(int? categoryId, string? keyword,
+        decimal? minPrice, decimal? maxPrice, string? sort, int page, int pageSize);
     Task<ProductDetailViewModel?> GetDetailAsync(int productId);
+    Task<ProductComparisonViewModel> GetComparisonAsync(int[] productIds);
 }
 
 public class MenuService : IMenuService
@@ -19,9 +22,12 @@ public class MenuService : IMenuService
         _db = db;
     }
 
-    public async Task<MenuPageViewModel> GetMenuAsync(int? categoryId, string? keyword, int page, int pageSize)
+    public async Task<MenuPageViewModel> GetMenuAsync(int? categoryId, string? keyword,
+        decimal? minPrice, decimal? maxPrice, string? sort, int page, int pageSize)
     {
         if (page < 1) page = 1;
+        if (minPrice.HasValue && maxPrice.HasValue && minPrice > maxPrice)
+            (minPrice, maxPrice) = (maxPrice, minPrice);
 
         var query = _db.Products.AsNoTracking()
             .Where(p => p.IsActive && p.Category != null && p.Category.IsActive);
@@ -35,26 +41,61 @@ public class MenuService : IMenuService
             query = query.Where(p => p.ProductName.Contains(k));
         }
 
+        if (minPrice.HasValue)
+            query = query.Where(p => (p.SalePrice ?? p.Price) >= minPrice.Value);
+
+        if (maxPrice.HasValue)
+            query = query.Where(p => (p.SalePrice ?? p.Price) <= maxPrice.Value);
+
         int total = await query.CountAsync();
 
-        var items = await query
-            .OrderBy(p => p.ProductName)
+        var bestSellerIds = await _db.OrderDetails.AsNoTracking()
+            .Where(d => d.ItemStatus != ItemStatus.Cancelled
+                && d.Product.IsActive && d.Product.Category.IsActive)
+            .GroupBy(d => d.ProductId)
+            .OrderByDescending(g => g.Sum(d => d.Quantity))
+            .Take(10)
+            .Select(g => g.Key)
+            .ToListAsync();
+
+        var ordered = sort switch
+        {
+            "price-asc" => query.OrderBy(p => p.SalePrice ?? p.Price).ThenBy(p => p.ProductName),
+            "price-desc" => query.OrderByDescending(p => p.SalePrice ?? p.Price).ThenBy(p => p.ProductName),
+            "best" => query
+                .OrderByDescending(p => _db.OrderDetails
+                    .Where(d => d.ProductId == p.ProductId && d.ItemStatus != ItemStatus.Cancelled)
+                    .Sum(d => (int?)d.Quantity) ?? 0)
+                .ThenBy(p => p.ProductName),
+            _ => query.OrderBy(p => p.ProductName)
+        };
+
+        var items = await ordered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(p => new MenuItemViewModel
             {
                 ProductId = p.ProductId,
                 ProductName = p.ProductName,
+                Composition = p.Composition,
+                Calories = p.Calories,
                 Price = p.Price,
                 SalePrice = p.SalePrice,
                 SpiceLevel = p.SpiceLevel,
                 IsSoldOut = !p.IsAvailable || (p.Stock != null && p.Stock <= 0),
+                SoldCount = _db.OrderDetails
+                    .Where(d => d.ProductId == p.ProductId && d.ItemStatus != ItemStatus.Cancelled)
+                    .Sum(d => (int?)d.Quantity) ?? 0,
                 ImageUrl = p.ProductImages
                     .OrderByDescending(t => t.IsMain)
                     .Select(t => t.ImageUrl)
                     .FirstOrDefault()
             })
             .ToListAsync();
+
+        var bestSet = bestSellerIds.ToHashSet();
+        foreach (var item in items)
+            item.IsBestSeller = bestSet.Contains(item.ProductId);
 
         var categories = await _db.Categories.AsNoTracking()
             .Where(c => c.IsActive)
@@ -70,10 +111,47 @@ public class MenuService : IMenuService
         {
             CategoryId = categoryId,
             Keyword = keyword,
+            MinPrice = minPrice,
+            MaxPrice = maxPrice,
+            Sort = sort,
             Page = page,
             TotalPages = (int)Math.Ceiling(total / (double)pageSize),
             Categories = categories,
             Items = items
+        };
+    }
+
+    public async Task<ProductComparisonViewModel> GetComparisonAsync(int[] productIds)
+    {
+        var ids = productIds.Distinct().Take(3).ToArray();
+        if (ids.Length == 0) return new ProductComparisonViewModel();
+
+        var products = await _db.Products.AsNoTracking()
+            .Where(p => ids.Contains(p.ProductId) && p.IsActive)
+            .Select(p => new ComparisonItemViewModel
+            {
+                ProductId = p.ProductId,
+                ProductName = p.ProductName,
+                Composition = p.Composition,
+                Calories = p.Calories,
+                Price = p.Price,
+                SalePrice = p.SalePrice,
+                SpiceLevel = p.SpiceLevel,
+                IsSoldOut = !p.IsAvailable || (p.Stock != null && p.Stock <= 0),
+                ImageUrl = p.ProductImages
+                    .OrderByDescending(t => t.IsMain)
+                    .Select(t => t.ImageUrl)
+                    .FirstOrDefault()
+            })
+            .ToListAsync();
+
+        return new ProductComparisonViewModel
+        {
+            Products = ids
+                .Select(id => products.FirstOrDefault(p => p.ProductId == id))
+                .Where(p => p != null)
+                .Select(p => p!)
+                .ToList()
         };
     }
 

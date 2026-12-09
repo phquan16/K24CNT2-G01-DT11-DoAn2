@@ -10,10 +10,14 @@ public class MenuItemViewModel
 {
     public int ProductId { get; set; }
     public string ProductName { get; set; } = string.Empty;
+    public string? Composition { get; set; }
+    public int? Calories { get; set; }
     public decimal Price { get; set; }
     public decimal? SalePrice { get; set; }
     public byte SpiceLevel { get; set; }
     public bool IsSoldOut { get; set; }
+    public int SoldCount { get; set; }
+    public bool IsBestSeller { get; set; }
     public string? ImageUrl { get; set; }
 }
 
@@ -23,10 +27,33 @@ public class MenuPageViewModel
     public string TableName { get; set; } = string.Empty;
     public int? CategoryId { get; set; }
     public string? Keyword { get; set; }
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }
+    public string? Sort { get; set; }
     public int Page { get; set; } = 1;
     public int TotalPages { get; set; }
     public List<CategoryChipViewModel> Categories { get; set; } = new();
     public List<MenuItemViewModel> Items { get; set; } = new();
+}
+
+public class ComparisonItemViewModel
+{
+    public int ProductId { get; set; }
+    public string ProductName { get; set; } = string.Empty;
+    public string? Composition { get; set; }
+    public int? Calories { get; set; }
+    public decimal Price { get; set; }
+    public decimal? SalePrice { get; set; }
+    public byte SpiceLevel { get; set; }
+    public bool IsSoldOut { get; set; }
+    public string? ImageUrl { get; set; }
+}
+
+public class ProductComparisonViewModel
+{
+    public string TableCode { get; set; } = string.Empty;
+    public string TableName { get; set; } = string.Empty;
+    public List<ComparisonItemViewModel> Products { get; set; } = new();
 }
 
 public class OptionChoiceViewModel

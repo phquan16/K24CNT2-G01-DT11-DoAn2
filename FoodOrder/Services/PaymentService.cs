@@ -49,6 +49,7 @@ public interface IPaymentService
     Task<(bool Ok, string? Error)> CompleteVnPayAsync(string orderCode, Guid sessionToken, int tableId, bool success, string? responseCode);
     Task<(bool Ok, string? Error)> ApplyGatewayResultAsync(string orderCode, bool success, string? responseCode);
     Task<(bool Ok, string? Error)> ApplyVnPayReturnAsync(IReadOnlyDictionary<string, string?> query, Guid sessionToken, int tableId);
+    Task<(string RspCode, string Message)> ApplyVnPayIpnAsync(IReadOnlyDictionary<string, string?> query);
     Task<(decimal CashTotal, int CashCount, int VnPayPending)> GetTodaySummaryAsync();
     Task<string?> BuildGatewayUrlForOrderAsync(string orderCode, string returnUrl, string ipAddress);
     bool HasGateway { get; }
@@ -60,12 +61,14 @@ public class PaymentService : IPaymentService
     private readonly FoodOrderContext _db;
     private readonly IConfiguration _config;
     private readonly ITableSessionService _sessions;
+    private readonly IRealtimeNotifier _realtime;
 
-    public PaymentService(FoodOrderContext db, IConfiguration config, ITableSessionService sessions)
+    public PaymentService(FoodOrderContext db, IConfiguration config, ITableSessionService sessions, IRealtimeNotifier realtime)
     {
         _db = db;
         _config = config;
         _sessions = sessions;
+        _realtime = realtime;
     }
 
     public bool HasGateway =>
@@ -107,6 +110,7 @@ public class PaymentService : IPaymentService
         try
         {
             await SqlProc.ExecuteAsync(_db, "dbo.sp_ConfirmCashPayment", ("@OrderId", orderId));
+            await _realtime.OrdersChangedAsync("payment-confirmed", new { orderId, method = PayMethod.Cash });
             return (true, null);
         }
         catch (SqlException ex)
@@ -154,6 +158,7 @@ public class PaymentService : IPaymentService
             pending.Status = PaymentTxnStatus.Failed;
             pending.ResponseCode = string.IsNullOrWhiteSpace(responseCode) ? "99" : responseCode;
             await _db.SaveChangesAsync();
+            await _realtime.OrdersChangedAsync("payment-result", new { order.OrderCode, success = false });
             return (false, "Thanh toán chưa thành công. Có thể thử lại trước khi đơn hết hạn.");
         }
 
@@ -164,6 +169,7 @@ public class PaymentService : IPaymentService
         order.UpdatedAt = DateTime.Now;
         await _db.SaveChangesAsync();
         await SqlProc.ExecuteAsync(_db, "dbo.sp_RecalcOrderStatus", ("@OrderId", order.OrderId));
+        await _realtime.OrdersChangedAsync("payment-result", new { order.OrderCode, success = true });
         return (true, null);
     }
 
@@ -173,24 +179,61 @@ public class PaymentService : IPaymentService
     public async Task<(bool Ok, string? Error)> ApplyVnPayReturnAsync(
         IReadOnlyDictionary<string, string?> query, Guid sessionToken, int tableId)
     {
-        if (!VerifySignature(query)) return (false, "Chữ ký VNPay không hợp lệ.");
+        var (ok, error, orderCode, success) = await ValidateGatewayQueryAsync(query);
+        if (!ok) return (false, error);
+
+        var responseCode = GetValue(query, "vnp_ResponseCode");
+        return await CompleteCoreAsync(orderCode!, success, responseCode, true, sessionToken, tableId);
+    }
+
+    public async Task<(string RspCode, string Message)> ApplyVnPayIpnAsync(
+        IReadOnlyDictionary<string, string?> query)
+    {
+        if (!VerifySignature(query)) return ("97", "Invalid signature");
 
         var orderCode = GetValue(query, "vnp_TxnRef");
-        if (string.IsNullOrWhiteSpace(orderCode)) return (false, "Thiếu mã đơn thanh toán.");
+        if (string.IsNullOrWhiteSpace(orderCode)) return ("01", "Order not found");
+
+        var order = await _db.Orders.AsNoTracking()
+            .FirstOrDefaultAsync(o => o.OrderCode == orderCode);
+        if (order == null) return ("01", "Order not found");
+        if (order.Status == OrderStatus.Cancelled) return ("99", "Order cancelled");
+
+        var amountRaw = GetValue(query, "vnp_Amount");
+        if (!long.TryParse(amountRaw, out var paidAmount) || paidAmount != (long)order.TotalAmount * 100)
+            return ("04", "Invalid amount");
+
+        if (order.PaymentStatus == PayStatus.Paid) return ("02", "Order already confirmed");
+
         var responseCode = GetValue(query, "vnp_ResponseCode");
         var txnStatus = GetValue(query, "vnp_TransactionStatus");
-        var amountRaw = GetValue(query, "vnp_Amount");
+        var success = responseCode == "00" && (string.IsNullOrEmpty(txnStatus) || txnStatus == "00");
 
+        var (ok, error) = await CompleteCoreAsync(orderCode, success, responseCode, false, Guid.Empty, 0);
+        return ok ? ("00", "Confirm Success") : ("99", error ?? "Unknown error");
+    }
+
+    private async Task<(bool Ok, string? Error, string? OrderCode, bool Success)> ValidateGatewayQueryAsync(
+        IReadOnlyDictionary<string, string?> query)
+    {
+        if (!VerifySignature(query)) return (false, "Chữ ký VNPay không hợp lệ.", null, false);
+
+        var orderCode = GetValue(query, "vnp_TxnRef");
+        if (string.IsNullOrWhiteSpace(orderCode)) return (false, "Thiếu mã đơn thanh toán.", null, false);
+
+        var amountRaw = GetValue(query, "vnp_Amount");
         var total = await _db.Orders.AsNoTracking()
             .Where(o => o.OrderCode == orderCode)
             .Select(o => (decimal?)o.TotalAmount)
             .FirstOrDefaultAsync();
-        if (total == null) return (false, "Không tìm thấy đơn hàng.");
+        if (total == null) return (false, "Không tìm thấy đơn hàng.", null, false);
         if (!long.TryParse(amountRaw, out var paidAmount) || paidAmount != (long)total.Value * 100)
-            return (false, "Số tiền thanh toán không khớp với đơn hàng.");
+            return (false, "Số tiền thanh toán không khớp với đơn hàng.", null, false);
 
+        var responseCode = GetValue(query, "vnp_ResponseCode");
+        var txnStatus = GetValue(query, "vnp_TransactionStatus");
         var success = responseCode == "00" && (string.IsNullOrEmpty(txnStatus) || txnStatus == "00");
-        return await CompleteCoreAsync(orderCode, success, responseCode, true, sessionToken, tableId);
+        return (true, null, orderCode, success);
     }
 
     public async Task<(decimal CashTotal, int CashCount, int VnPayPending)> GetTodaySummaryAsync()

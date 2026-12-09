@@ -158,4 +158,16 @@ D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\obj\Debug\net8.0\FoodOrder.genruntim
 D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\obj\Debug\net8.0\ref\FoodOrder.dll
 D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\obj\Debug\net8.0\scopedcss\Views\Shared\_MenuLayout.cshtml.rz.scp.css
 D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\CsvHelper.dll
-D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\Frontend\package-lock.json
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\Frontend\package.json
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\ClosedXML.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\ClosedXML.Parser.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\ExcelNumberFormat.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\MailKit.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\MimeKit.Core.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\RBush.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\SixLabors.Fonts.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\System.Formats.Asn1.dll
+D:\K24CNT2\K24CNT2-G01-DT11-DoAn2\FoodOrder\bin\Debug\net8.0\System.IO.Packaging.dll

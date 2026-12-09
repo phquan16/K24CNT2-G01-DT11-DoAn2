@@ -11,6 +11,8 @@
     <div class="d-flex gap-2">
         <span class="badge @(Model.Status == "Hủy" ? "bg-secondary" : Model.Status == "Hoàn tất" ? "bg-success" : Model.Status == "Chờ thanh toán" ? "bg-warning text-dark" : "bg-info text-dark")">@Model.Status</span>
         <span class="badge @(Model.PaymentStatus == "Đã thanh toán" ? "bg-success" : "bg-light text-dark border")">@Model.PaymentStatus</span>
+        <a class="btn btn-sm btn-outline-dark" asp-action="PrintTicket" asp-route-id="@Model.OrderId" target="_blank">In phiếu bếp</a>
+        <a class="btn btn-sm btn-outline-dark" asp-action="PrintInvoice" asp-route-id="@Model.OrderId" target="_blank">In hóa đơn tạm</a>
         <a class="btn btn-sm btn-outline-secondary" asp-action="Index">Danh sách</a>
     </div>
 </div>
@@ -127,10 +129,22 @@
                 {
                     <div class="d-flex justify-content-between mb-1"><span class="text-muted">Email</span><span>@Model.CustomerEmail</span></div>
                 }
-                @if (!string.IsNullOrWhiteSpace(Model.InternalNote))
-                {
-                    <div class="mt-2"><span class="text-muted">Ghi chú:</span><div>@Model.InternalNote</div></div>
-                }
+                <div class="mt-3">
+                    @if (Model.Status == "Hoàn tất" || Model.Status == "Hủy")
+                    {
+                        <span class="text-muted">Ghi chú nội bộ:</span>
+                        <div>@(string.IsNullOrWhiteSpace(Model.InternalNote) ? "—" : Model.InternalNote)</div>
+                    }
+                    else
+                    {
+                        <form asp-action="UpdateNote" method="post">
+                            <input type="hidden" name="id" value="@Model.OrderId" />
+                            <label class="form-label text-muted" for="internalNote">Ghi chú nội bộ (bếp/phục vụ)</label>
+                            <textarea id="internalNote" name="note" maxlength="500" rows="2" class="form-control form-control-sm">@Model.InternalNote</textarea>
+                            <button type="submit" class="btn btn-sm btn-outline-primary mt-2">Lưu ghi chú</button>
+                        </form>
+                    }
+                </div>
             </div>
         </div>
 

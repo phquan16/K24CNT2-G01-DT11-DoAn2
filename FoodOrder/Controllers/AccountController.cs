@@ -1,4 +1,5 @@
 ﻿using FoodOrder.Models;
+using FoodOrder.Services;
 using FoodOrder.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -11,11 +12,16 @@ namespace FoodOrder.Controllers
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IEmailService _email;
 
-        public AccountController(SignInManager<ApplicationUser> signInManager, UserManager<ApplicationUser> userManager)
+        public AccountController(
+            SignInManager<ApplicationUser> signInManager,
+            UserManager<ApplicationUser> userManager,
+            IEmailService email)
         {
             _signInManager = signInManager;
             _userManager = userManager;
+            _email = email;
         }
 
         [HttpGet]
@@ -61,6 +67,56 @@ namespace FoodOrder.Controllers
         }
 
         public IActionResult AccessDenied() => View();
+
+        [HttpGet]
+        public IActionResult ForgotPassword() => View(new ForgotPasswordViewModel());
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user != null && user.IsActive)
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var link = Url.Action(nameof(ResetPassword), "Account",
+                    new { userId = user.Id, token }, Request.Scheme)!;
+                await _email.TrySendPasswordResetAsync(user.Email!, user.FullName ?? user.UserName!, link);
+            }
+
+            ViewData["Info"] = "Nếu email tồn tại trên hệ thống, hướng dẫn đặt lại mật khẩu đã được gửi.";
+            return View(new ForgotPasswordViewModel());
+        }
+
+        [HttpGet]
+        public IActionResult ResetPassword(string userId, string token)
+        {
+            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(token))
+                return RedirectToAction(nameof(Login));
+
+            return View(new AccountResetPasswordViewModel { UserId = userId, Token = token });
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(AccountResetPasswordViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.FindByIdAsync(model.UserId);
+            if (user == null) return RedirectToAction(nameof(Login));
+
+            var result = await _userManager.ResetPasswordAsync(user, model.Token, model.Password);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError(string.Empty, error.Description);
+                return View(model);
+            }
+
+            TempData["Success"] = "Đặt lại mật khẩu thành công. Hãy đăng nhập bằng mật khẩu mới.";
+            return RedirectToAction(nameof(Login));
+        }
 
         private IActionResult RedirectToRoleHome(IList<string> roles)
         {

@@ -16,15 +16,29 @@ public class MenuController : TableContextController
         _menu = menu;
     }
 
-    public async Task<IActionResult> Index(string? table, int? categoryId, string? q, int page = 1)
+    public async Task<IActionResult> Index(string? table, int? categoryId, string? q,
+        decimal? minPrice, decimal? maxPrice, string? sort, int page = 1)
     {
         var (t, _) = await ResolveAsync(table);
         if (t == null) return TableMissing();
 
-        var vm = await _menu.GetMenuAsync(categoryId, q, page, PageSize);
+        var vm = await _menu.GetMenuAsync(categoryId, q, minPrice, maxPrice, sort, page, PageSize);
         vm.TableCode = t.TableCode;
         vm.TableName = t.TableName;
 
+        return View(vm);
+    }
+
+    public async Task<IActionResult> Compare(string? table, int[]? ids)
+    {
+        var (t, _) = await ResolveAsync(table);
+        if (t == null) return TableMissing();
+        if (ids == null || ids.Length == 0)
+            return RedirectToAction(nameof(Index), new { table = t.TableCode });
+
+        var vm = await _menu.GetComparisonAsync(ids);
+        vm.TableCode = t.TableCode;
+        vm.TableName = t.TableName;
         return View(vm);
     }
 

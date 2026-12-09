@@ -51,6 +51,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcT3JkZXJzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Areas/Admin/Views/Orders/PrintInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcT3JkZXJzXFByaW50SW52b2ljZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Areas/Admin/Views/Orders/PrintTicket.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcT3JkZXJzXFByaW50VGlja2V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Areas/Admin/Views/ProductImport/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvZHVjdEltcG9ydFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -155,8 +163,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Account/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Account/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Cart/Index.cshtml]
@@ -173,6 +189,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Menu/Compare.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudVxDb21wYXJlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/K24CNT2/K24CNT2-G01-DT11-DoAn2/FoodOrder/Views/Menu/Detail.cshtml]

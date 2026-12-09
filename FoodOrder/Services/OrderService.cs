@@ -18,6 +18,7 @@ public interface IOrderService
     Task<(bool Ok, string? Error)> CancelItemAsync(long orderDetailId, int tableId, Guid sessionToken);
     Task<(bool Ok, string? Error)> CancelAwaitingPaymentAsync(long orderId, int tableId, Guid sessionToken);
     Task<(bool Ok, string? Error)> CancelOrderByStaffAsync(long orderId, string? changedBy, string? note);
+    Task<(bool Ok, string? Error)> UpdateInternalNoteAsync(long orderId, string? note);
     Task<(bool Ok, string? Error)> CloseTableAsync(int tableId);
 }
 
@@ -25,11 +26,13 @@ public class OrderService : IOrderService
 {
     private readonly FoodOrderContext _db;
     private readonly ITableSessionService _sessions;
+    private readonly IRealtimeNotifier _realtime;
 
-    public OrderService(FoodOrderContext db, ITableSessionService sessions)
+    public OrderService(FoodOrderContext db, ITableSessionService sessions, IRealtimeNotifier realtime)
     {
         _db = db;
         _sessions = sessions;
+        _realtime = realtime;
     }
 
     public async Task<CartPageViewModel> BuildCartAsync(IReadOnlyList<CartLine> lines, string tableCode, string tableName)
@@ -209,6 +212,7 @@ public class OrderService : IOrderService
             _db.Orders.Add(order);
             await _db.SaveChangesAsync();
             await tx.CommitAsync();
+            await _realtime.OrdersChangedAsync("order-placed", new { order.OrderCode, tableId = table.TableId });
             return (true, null, order.OrderCode);
         }
         catch (DbUpdateException)
@@ -279,7 +283,7 @@ public class OrderService : IOrderService
         if (detail.Order.Status == OrderStatus.AwaitingPayment) return (false, "Hãy hủy cả đơn đang chờ thanh toán.");
         if (detail.ItemStatus != ItemStatus.New) return (false, "Chỉ hủy được món chưa đưa vào bếp.");
 
-        return await RunProcAsync(() => SqlProc.ExecuteAsync(
+        var result = await RunProcAsync(() => SqlProc.ExecuteAsync(
             _db,
             "dbo.sp_UpdateItemStatus",
             ("@OrderDetailId", orderDetailId),
@@ -287,6 +291,8 @@ public class OrderService : IOrderService
             ("@ChangedBy", null),
             ("@Note", "Khách hủy món"),
             ("@ByCustomer", true)));
+        if (result.Ok) await _realtime.OrdersChangedAsync("item-status", new { orderDetailId, status = ItemStatus.Cancelled });
+        return result;
     }
 
     public async Task<(bool Ok, string? Error)> CancelAwaitingPaymentAsync(long orderId, int tableId, Guid sessionToken)
@@ -306,6 +312,7 @@ public class OrderService : IOrderService
         await CancelAwaitingCoreAsync(order, "Khách hủy đơn chờ thanh toán");
         await _db.SaveChangesAsync();
         await tx.CommitAsync();
+        await _realtime.OrdersChangedAsync("order-changed", new { orderId });
         return (true, null);
     }
 
@@ -333,6 +340,7 @@ public class OrderService : IOrderService
                 await CancelAwaitingCoreAsync(order, historyNote);
                 await _db.SaveChangesAsync();
                 await tx.CommitAsync();
+                await _realtime.OrdersChangedAsync("order-changed", new { orderId });
                 return (true, null);
             }
 
@@ -357,6 +365,7 @@ public class OrderService : IOrderService
             }
 
             await tx.CommitAsync();
+            await _realtime.OrdersChangedAsync("order-changed", new { orderId });
             return (true, null);
         }
         catch (SqlException ex)
@@ -367,6 +376,23 @@ public class OrderService : IOrderService
         {
             return (false, "Không hủy được đơn do dữ liệu vừa thay đổi. Vui lòng thử lại.");
         }
+    }
+
+    public async Task<(bool Ok, string? Error)> UpdateInternalNoteAsync(long orderId, string? note)
+    {
+        var order = await _db.Orders.FirstOrDefaultAsync(o => o.OrderId == orderId);
+        if (order == null) return (false, "Không tìm thấy đơn.");
+        if (order.Status == OrderStatus.Completed || order.Status == OrderStatus.Cancelled)
+            return (false, "Đơn đã kết thúc, không sửa ghi chú.");
+
+        var trimmed = string.IsNullOrWhiteSpace(note) ? null : note.Trim();
+        if (trimmed != null && trimmed.Length > 500) trimmed = trimmed[..500];
+
+        order.InternalNote = trimmed;
+        order.UpdatedAt = DateTime.Now;
+        await _db.SaveChangesAsync();
+        await _realtime.OrdersChangedAsync("order-note", new { orderId });
+        return (true, null);
     }
 
     private async Task CancelAwaitingCoreAsync(Order order, string historyNote)
@@ -410,6 +436,7 @@ public class OrderService : IOrderService
         foreach (var item in sessions) item.IsClosed = true;
         if (table.Status != TableStatus.Paused) table.Status = TableStatus.Empty;
         await _db.SaveChangesAsync();
+        await _realtime.OrdersChangedAsync("table-closed", new { tableId });
         return (true, null);
     }
 

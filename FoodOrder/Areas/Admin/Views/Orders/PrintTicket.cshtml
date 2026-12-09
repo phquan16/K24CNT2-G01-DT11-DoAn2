@@ -1,0 +1,62 @@
+@model FoodOrder.ViewModels.AdminOrderDetailViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Phiếu bếp - @Model.OrderCode</title>
+    <style>
+        body { font-family: Arial, sans-serif; width: 80mm; margin: 10px auto; color: #111; }
+        h1 { font-size: 18px; text-align: center; margin: 0 0 4px; }
+        .meta { text-align: center; font-size: 12px; margin-bottom: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { border-bottom: 1px dashed #999; padding: 4px 2px; text-align: left; vertical-align: top; }
+        th.qty, td.qty { text-align: center; width: 34px; }
+        .opt, .note { font-size: 11px; color: #444; }
+        .foot { font-size: 11px; margin-top: 8px; text-align: center; }
+        .no-print { text-align: center; margin-bottom: 10px; }
+        .no-print button { padding: 6px 16px; }
+        @@media print { .no-print { display: none; } body { margin: 0; } }
+    </style>
+</head>
+<body>
+    <div class="no-print"><button onclick="window.print()">In phiếu</button></div>
+    <h1>PHIẾU BẾP</h1>
+    <div class="meta">
+        @Model.TableName @(string.IsNullOrWhiteSpace(Model.Area) ? "" : $"({Model.Area})")<br />
+        Đơn: <strong>@Model.OrderCode</strong><br />
+        @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+    </div>
+    <table>
+        <thead>
+            <tr><th class="qty">SL</th><th>Món</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items.Where(i => i.ItemStatus != "Hủy"))
+        {
+            <tr>
+                <td class="qty">@item.Quantity</td>
+                <td>
+                    <div>@item.ProductName</div>
+                    @if (!string.IsNullOrWhiteSpace(item.SelectedOptions))
+                    {
+                        <div class="opt">@item.SelectedOptions</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(item.Note))
+                    {
+                        <div class="note">Ghi chú: @item.Note</div>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (!string.IsNullOrWhiteSpace(Model.InternalNote))
+    {
+        <div class="foot">Ghi chú đơn: @Model.InternalNote</div>
+    }
+    <div class="foot">In lúc @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+</body>
+</html>

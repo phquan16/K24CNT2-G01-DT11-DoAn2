@@ -8,6 +8,7 @@ namespace FoodOrder.Services;
 public interface IOrderAdminService
 {
     Task<OrderListViewModel> GetListAsync(string? status, string? keyword, int page, int pageSize);
+    Task<List<OrderRowViewModel>> GetForExportAsync(string? status, string? keyword);
     Task<AdminOrderDetailViewModel?> GetDetailAsync(long orderId);
 }
 
@@ -22,16 +23,7 @@ public class OrderAdminService : IOrderAdminService
         if (page < 1) page = 1;
         pageSize = Math.Clamp(pageSize, 5, 100);
 
-        var query = _db.Orders.AsNoTracking().AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(status))
-            query = query.Where(o => o.Status == status);
-
-        if (!string.IsNullOrWhiteSpace(keyword))
-        {
-            var k = keyword.Trim();
-            query = query.Where(o => o.OrderCode.Contains(k) || o.Table.TableName.Contains(k));
-        }
+        var query = BuildFilter(status, keyword);
 
         var total = await query.CountAsync();
 
@@ -63,6 +55,28 @@ public class OrderAdminService : IOrderAdminService
             PageSize = pageSize,
             TotalItems = total
         };
+    }
+
+    public async Task<List<OrderRowViewModel>> GetForExportAsync(string? status, string? keyword)
+    {
+        var query = BuildFilter(status, keyword);
+        return await query
+            .OrderByDescending(o => o.CreatedAt)
+            .Take(5000)
+            .Select(o => new OrderRowViewModel
+            {
+                OrderId = o.OrderId,
+                OrderCode = o.OrderCode,
+                TableName = o.Table.TableName,
+                Area = o.Table.Area,
+                Status = o.Status,
+                PaymentMethod = o.PaymentMethod,
+                PaymentStatus = o.PaymentStatus,
+                TotalAmount = o.TotalAmount,
+                CreatedAt = o.CreatedAt,
+                ItemCount = o.OrderDetails.Count
+            })
+            .ToListAsync();
     }
 
     public async Task<AdminOrderDetailViewModel?> GetDetailAsync(long orderId)
@@ -145,5 +159,21 @@ public class OrderAdminService : IOrderAdminService
                     CreatedAt = p.CreatedAt
                 }).ToList()
         };
+    }
+
+    private IQueryable<Order> BuildFilter(string? status, string? keyword)
+    {
+        var query = _db.Orders.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(status))
+            query = query.Where(o => o.Status == status);
+
+        if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            var k = keyword.Trim();
+            query = query.Where(o => o.OrderCode.Contains(k) || o.Table.TableName.Contains(k));
+        }
+
+        return query;
     }
 }

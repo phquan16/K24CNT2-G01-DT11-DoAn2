@@ -16,8 +16,13 @@ public interface IKitchenService
 public class KitchenService : IKitchenService
 {
     private readonly FoodOrderContext _db;
+    private readonly IRealtimeNotifier _realtime;
 
-    public KitchenService(FoodOrderContext db) => _db = db;
+    public KitchenService(FoodOrderContext db, IRealtimeNotifier realtime)
+    {
+        _db = db;
+        _realtime = realtime;
+    }
 
     public Task<List<KitchenQueueRow>> GetQueueAsync() =>
         _db.KitchenQueue.AsNoTracking()
@@ -44,6 +49,7 @@ public class KitchenService : IKitchenService
                 ("@ChangedBy", userId),
                 ("@Note", note),
                 ("@ByCustomer", byCustomer));
+            await _realtime.OrdersChangedAsync("item-status", new { orderDetailId, status = newStatus });
             return (true, null);
         }
         catch (SqlException ex)

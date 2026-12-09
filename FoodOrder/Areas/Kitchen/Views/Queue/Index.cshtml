@@ -117,5 +117,18 @@
 </div>
 
 @section Scripts {
-    <script>setTimeout(function () { location.reload(); }, 30000);</script>
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script>
+        (function () {
+            if (window.signalR) {
+                const connection = new signalR.HubConnectionBuilder()
+                    .withUrl('/hubs/orders')
+                    .withAutomaticReconnect()
+                    .build();
+                connection.on('ordersChanged', function () { location.reload(); });
+                connection.start().catch(function () { });
+            }
+            setTimeout(function () { location.reload(); }, 30000);
+        })();
+    </script>
 }

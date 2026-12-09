@@ -1,0 +1,105 @@
+@model FoodOrder.ViewModels.ProductComparisonViewModel
+@{
+    ViewData["Title"] = "So sánh món - " + Model.TableName;
+    Layout = "_MenuLayout";
+}
+
+<h4 class="mb-1">So sánh món</h4>
+<div class="text-muted mb-3">Bàn <strong>@Model.TableName</strong> · so sánh tối đa 3 món đã chọn.</div>
+
+@if (!Model.Products.Any())
+{
+    <div class="alert alert-warning">Không tìm thấy món để so sánh.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th style="width:140px">Tiêu chí</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <th class="text-center">
+                            <img src="@(p.ImageUrl ?? "/images/no-image.svg")" alt="@p.ProductName"
+                                 style="height:90px; object-fit:cover"
+                                 onerror="this.onerror=null; this.src='/images/no-image.svg'" />
+                            <div class="mt-2">@p.ProductName</div>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>Giá</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td class="text-center">
+                            @if (p.SalePrice.HasValue)
+                            {
+                                <span class="text-danger fw-bold">@p.SalePrice.Value.ToVnd()</span><br />
+                                <small class="text-muted text-decoration-line-through">@p.Price.ToVnd()</small>
+                            }
+                            else
+                            {
+                                <span class="fw-bold">@p.Price.ToVnd()</span>
+                            }
+                        </td>
+                    }
+                </tr>
+                <tr>
+                    <th>Thành phần</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td>@(string.IsNullOrWhiteSpace(p.Composition) ? "—" : p.Composition)</td>
+                    }
+                </tr>
+                <tr>
+                    <th>Calo</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td class="text-center">@(p.Calories.HasValue ? $"{p.Calories} kcal" : "—")</td>
+                    }
+                </tr>
+                <tr>
+                    <th>Độ cay</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td class="text-center">@(p.SpiceLevel > 0 ? $"{p.SpiceLevel}/3" : "Không cay")</td>
+                    }
+                </tr>
+                <tr>
+                    <th>Trạng thái</th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td class="text-center">
+                            @if (p.IsSoldOut)
+                            {
+                                <span class="badge bg-secondary">Hết món</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Còn món</span>
+                            }
+                        </td>
+                    }
+                </tr>
+                <tr>
+                    <th></th>
+                    @foreach (var p in Model.Products)
+                    {
+                        <td class="text-center">
+                            @if (!p.IsSoldOut)
+                            {
+                                <a class="btn btn-sm btn-primary" asp-action="Detail" asp-route-id="@p.ProductId"
+                                   asp-route-table="@Model.TableCode">Chọn món</a>
+                            }
+                        </td>
+                    }
+                </tr>
+            </tbody>
+        </table>
+    </div>
+}
+
+<a class="btn btn-outline-secondary" asp-action="Index" asp-route-table="@Model.TableCode">← Về thực đơn</a>

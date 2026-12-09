@@ -9,15 +9,17 @@ public class CheckoutController : TableContextController
     private readonly ICartService _cart;
     private readonly IOrderService _orders;
     private readonly IPaymentService _payments;
+    private readonly IEmailService _email;
 
     public CheckoutController(
         ITableService tables, ITableSessionService sessions,
-        ICartService cart, IOrderService orders, IPaymentService payments)
+        ICartService cart, IOrderService orders, IPaymentService payments, IEmailService email)
         : base(tables, sessions)
     {
         _cart = cart;
         _orders = orders;
         _payments = payments;
+        _email = email;
     }
 
     [HttpGet]
@@ -68,6 +70,9 @@ public class CheckoutController : TableContextController
         }
 
         _cart.Clear();
+
+        if (orderCode != null && !string.IsNullOrWhiteSpace(email))
+            await _email.TrySendOrderConfirmationAsync(orderCode);
 
         if (paymentMethod == PayMethod.VnPay && orderCode != null)
         {
